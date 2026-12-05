@@ -1,185 +1,87 @@
-const rounds = [
-
-{
-    phrases:[
-        "What day is it today?",
-        "It's Monday.",
-        "I have a computer class.",
-        "I have art class."
-    ]
-},
-
-{
-    phrases:[
-        "It's Tuesday.",
-        "I have a cooking class.",
-        "I have dance class.",
-        "What day is it?"
-    ]
-},
-
-{
-    phrases:[
-        "It's Wednesday.",
-        "I have soccer.",
-        "I have music class.",
-        "What day is it today?"
-    ]
-},
-
-{
-    phrases:[
-        "It's Thursday.",
-        "I have violin class.",
-        "I have a field trip.",
-        "What day is it?"
-    ]
-},
-
-{
-    phrases:[
-        "It's Friday.",
-        "It's my birthday.",
-        "I have piano class.",
-        "What day is it today?"
-    ]
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-];
-
-const rewards = [
-    {emoji:"💎", points:3},
-    {emoji:"🔷", points:2},
-    {emoji:"🔹", points:1},
-    {emoji:"🐍", points:-1}
-];
-
-let score = 0;
-let roundIndex = 0;
-
-const grid = document.getElementById("mineGrid");
-const phraseBox = document.getElementById("phraseBox");
-const scoreDisplay = document.getElementById("score");
-const nextBtn = document.getElementById("nextBtn");
-
-loadRound();
-
-function shuffle(array){
-
-    let currentIndex = array.length;
-
-    while(currentIndex !== 0){
-
-        let randomIndex =
-            Math.floor(Math.random()*currentIndex);
-
-        currentIndex--;
-
-        [
-            array[currentIndex],
-            array[randomIndex]
-        ] =
-        [
-            array[randomIndex],
-            array[currentIndex]
-        ];
-    }
-
-    return array;
+body{
+    min-height:100vh;
+    background:linear-gradient(
+        to bottom,
+        #1d1d1d,
+        #2a1f12
+    );
+    font-family:Arial, sans-serif;
+    color:white;
 }
 
-function loadRound(){
-
-    nextBtn.classList.add("hidden");
-
-    grid.innerHTML = "";
-
-    const round = rounds[roundIndex];
-
-    const shuffledRewards =
-        shuffle([...rewards]);
-
-    round.phrases.forEach((phrase,index)=>{
-
-        const rock =
-            document.createElement("div");
-
-        rock.classList.add("rock");
-
-        rock.innerHTML = "🪨";
-
-        rock.addEventListener("click",()=>{
-
-            if(rock.classList.contains("revealed"))
-                return;
-
-            phraseBox.innerText = phrase;
-
-            const reward =
-                shuffledRewards[index];
-
-            score += reward.points;
-
-            scoreDisplay.innerText = score;
-
-            rock.classList.add("revealed");
-
-            rock.innerHTML =
-                `
-                <div class="reward">
-                    ${reward.emoji}
-                </div>
-                <div>
-                    ${reward.points > 0 ?
-                    "+"+reward.points :
-                    reward.points}
-                </div>
-                `;
-
-            disableOtherRocks();
-
-            nextBtn.classList.remove("hidden");
-        });
-
-        grid.appendChild(rock);
-
-    });
+.game-container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+    text-align:center;
 }
 
-function disableOtherRocks(){
-
-    document
-        .querySelectorAll(".rock")
-        .forEach(r=>{
-
-            r.style.pointerEvents="none";
-        });
+h1{
+    margin-bottom:20px;
 }
 
-nextBtn.addEventListener("click",()=>{
+.scoreboard{
+    font-size:24px;
+    margin-bottom:20px;
+    color:gold;
+}
 
-    roundIndex++;
+.phrase-box{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    font-size:24px;
+    background:#333;
+    border-radius:10px;
+    margin-bottom:30px;
+}
 
-    if(roundIndex >= rounds.length){
+.mine-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
 
-        grid.innerHTML =
-        `
-        <h2>
-        Game Over!
-        </h2>
+.rock{
+    background:#5b5b5b;
+    border:4px solid #404040;
+    border-radius:20px;
+    font-size:26px;
+    padding:50px 20px;
+    cursor:pointer;
+    transition:.3s;
+}
 
-        <h1>
-        Final Score: ${score}
-        </h1>
-        `;
+.rock:hover{
+    transform:scale(1.05);
+}
 
-        phraseBox.innerHTML =
-            "Great job mining!";
+.revealed{
+    background:#111;
+}
 
-        nextBtn.style.display = "none";
+.reward{
+    font-size:50px;
+}
 
-        return;
-    }
+.hidden{
+    display:none;
+}
 
-    loadRound();
-});
+#nextBtn{
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:20px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+    background:gold;
+}
