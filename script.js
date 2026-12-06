@@ -1,5 +1,4 @@
 const rounds = [
-
 {
     phrases:[
         "What day is it today?",
@@ -8,16 +7,14 @@ const rounds = [
         "I have art class."
     ]
 },
-
 {
     phrases:[
         "It's Tuesday.",
         "I have a cooking class.",
-        "I have dance class.",
+        "I have a dance class.",
         "What day is it?"
     ]
 },
-
 {
     phrases:[
         "It's Wednesday.",
@@ -25,33 +22,14 @@ const rounds = [
         "I have music class.",
         "What day is it today?"
     ]
-},
-
-{
-    phrases:[
-        "It's Thursday.",
-        "I have violin class.",
-        "I have a field trip.",
-        "What day is it?"
-    ]
-},
-
-{
-    phrases:[
-        "It's Friday.",
-        "It's my birthday.",
-        "I have piano class.",
-        "What day is it today?"
-    ]
 }
-
 ];
 
 const rewards = [
-    {emoji:"💎", points:3},
-    {emoji:"🔷", points:2},
-    {emoji:"🔹", points:1},
-    {emoji:"🐍", points:-1}
+    {emoji:"💎",points:3},
+    {emoji:"🔷",points:2},
+    {emoji:"🔹",points:1},
+    {emoji:"🐍",points:-1}
 ];
 
 let score = 0;
@@ -62,98 +40,51 @@ const phraseBox = document.getElementById("phraseBox");
 const scoreDisplay = document.getElementById("score");
 const nextBtn = document.getElementById("nextBtn");
 
-loadRound();
-
 function shuffle(array){
-
-    let currentIndex = array.length;
-
-    while(currentIndex !== 0){
-
-        let randomIndex =
-            Math.floor(Math.random()*currentIndex);
-
-        currentIndex--;
-
-        [
-            array[currentIndex],
-            array[randomIndex]
-        ] =
-        [
-            array[randomIndex],
-            array[currentIndex]
-        ];
-    }
-
-    return array;
+    return array.sort(()=>Math.random()-0.5);
 }
 
 function loadRound(){
 
     nextBtn.classList.add("hidden");
-
-    grid.innerHTML = "";
+    grid.innerHTML="";
 
     const round = rounds[roundIndex];
-
-    const shuffledRewards =
-        shuffle([...rewards]);
+    const shuffledRewards = shuffle([...rewards]);
 
     round.phrases.forEach((phrase,index)=>{
 
-        const rock =
-            document.createElement("div");
-
+        const rock = document.createElement("div");
         rock.classList.add("rock");
-
-        rock.innerHTML = "🪨";
+        rock.innerHTML="🪨";
 
         rock.addEventListener("click",()=>{
 
-            if(rock.classList.contains("revealed"))
-                return;
+            if(rock.classList.contains("revealed")) return;
 
-            phraseBox.innerText = phrase;
+            phraseBox.textContent = phrase;
 
-            const reward =
-                shuffledRewards[index];
+            const reward = shuffledRewards[index];
 
             score += reward.points;
-
-            scoreDisplay.innerText = score;
+            scoreDisplay.textContent = score;
 
             rock.classList.add("revealed");
 
-            rock.innerHTML =
-                `
-                <div class="reward">
-                    ${reward.emoji}
-                </div>
-                <div>
-                    ${reward.points > 0 ?
-                    "+"+reward.points :
-                    reward.points}
-                </div>
-                `;
+            rock.innerHTML = `
+                <div class="reward">${reward.emoji}</div>
+                <div>${reward.points > 0 ? "+" + reward.points : reward.points}</div>
+            `;
 
-            disableOtherRocks();
+            document.querySelectorAll(".rock").forEach(r=>{
+                r.style.pointerEvents="none";
+            });
 
             nextBtn.classList.remove("hidden");
         });
 
         grid.appendChild(rock);
-
     });
-}
-
-function disableOtherRocks(){
-
-    document
-        .querySelectorAll(".rock")
-        .forEach(r=>{
-
-            r.style.pointerEvents="none";
-        });
 }
 
 nextBtn.addEventListener("click",()=>{
@@ -162,20 +93,12 @@ nextBtn.addEventListener("click",()=>{
 
     if(roundIndex >= rounds.length){
 
-        grid.innerHTML =
-        `
-        <h2>
-        Game Over!
-        </h2>
-
-        <h1>
-        Final Score: ${score}
-        </h1>
+        grid.innerHTML = `
+            <h2>Game Over!</h2>
+            <h1>Final Score: ${score}</h1>
         `;
 
-        phraseBox.innerHTML =
-            "Great job mining!";
-
+        phraseBox.textContent = "Great job mining!";
         nextBtn.style.display = "none";
 
         return;
@@ -183,3 +106,5 @@ nextBtn.addEventListener("click",()=>{
 
     loadRound();
 });
+
+loadRound();
